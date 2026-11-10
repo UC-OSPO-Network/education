@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import LessonJsonLd from "../../components/LessonJsonLd.astro";
 import Citation from "../../components/Citation.astro";
 import { getLessons, getActiveLessons, getRelatedLessons, type Lesson, teachingTime, isCreatedByUs } from "../../lib/lessons";
+import { formatTaughtDate } from "../../lib/taught";
 import { lookupProvider } from "../../lib/providers";
 import { normalizeCitation } from "../../lib/citation";
 import { getCollection } from "astro:content";
@@ -230,6 +231,28 @@ const hasPrereqs =
           </section>
         )}
 
+        {lesson.taughtAt.length > 0 && (
+          <section class="page-section" aria-labelledby="taught-heading">
+            <h2 class="section-heading" id="taught-heading">Where it has been taught</h2>
+            <ul class="lesson-taught-list">
+              {lesson.taughtAt.map((e) => (
+                <li>
+                  <strong>
+                    {e.url ? (
+                      <a href={e.url} target="_blank" rel="noopener noreferrer">{e.event}</a>
+                    ) : (
+                      e.event
+                    )}
+                  </strong>
+                  {e.organization && <span>, {e.organization}</span>}
+                  <span class="lesson-taught-date"> ({formatTaughtDate(e.date)})</span>
+                  {e.audience && <span class="lesson-taught-audience"> · {e.audience}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <Citation lessonSlug={lesson.slug} citation={normalizedCitation} />
       </div>
 
@@ -380,3 +403,17 @@ const hasPrereqs =
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  .lesson-taught-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .lesson-taught-date,
+  .lesson-taught-audience {
+    color: var(--text-secondary);
+  }
+</style>

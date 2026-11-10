@@ -43,11 +43,14 @@ export type Lesson = {
   contributor: string;
   teaches: string;
   version: string;
+  taughtAt: TaughtEvent[];
 };
 
 // Curated-vs-created lives in lib/provenance.ts (dependency-free so client
 // components can import it). Re-exported here for server-side convenience.
 export { CREATOR_ORG, isCreatedByUs } from './provenance';
+import { sortTaughtEvents, type TaughtEvent } from './taught';
+export type { TaughtEvent } from './taught';
 
 export async function getLessons(): Promise<Lesson[]> {
   const entries = await getCollection('lessons');
@@ -119,6 +122,7 @@ export async function getLessons(): Promise<Lesson[]> {
       contributor: String(d.contributor ?? ''),
       teaches: String(d.teaches ?? ''),
       version: String(d.version ?? ''),
+      taughtAt: sortTaughtEvents(Array.isArray(d.taughtAt) ? (d.taughtAt as TaughtEvent[]) : []),
     };
   });
 }
