@@ -7,6 +7,16 @@ const prerequisiteSchema = z.object({
   label: z.string().optional(),
 });
 
+// Where a lesson we created has been taught (shown on cards and detail pages).
+const taughtEventSchema = z.object({
+  event: z.string(),
+  organization: z.string().default(''),
+  // ISO 'YYYY-MM' or 'YYYY-MM-DD'.
+  date: z.string(),
+  audience: z.string().default(''),
+  url: z.string().optional(),
+});
+
 const lessons = defineCollection({
   type: 'data',
   schema: z.object({
@@ -97,6 +107,7 @@ const lessons = defineCollection({
     contributor: z.string().default(''),
     teaches: z.string().default(''),
     version: z.string().default(''),
+    taughtAt: z.array(taughtEventSchema).default([]),
   }).passthrough()
     .refine(
       (lesson) => !lesson.audiences.includes('Educator') || ['workshop', 'course'].includes(lesson.learningResourceType),

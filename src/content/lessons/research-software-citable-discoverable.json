@@ -75,5 +75,14 @@
     "Research Software Engineer / Developer",
     "Researcher",
     "Educator"
+  ],
+  "taughtAt": [
+    {
+      "event": "UC Carpentries workshop series (Fall 2026)",
+      "organization": "UC Carpentries",
+      "date": "2026-09",
+      "audience": "Graduate students and researchers, online",
+      "url": "https://www.tim-dennis.com/2026-09-08-uc-carpentries/"
+    }
   ]
 }

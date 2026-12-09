@@ -7,6 +7,7 @@ const TYPE_ICONS = {
 };
 import HealthSignalRow from "./HealthSignalRow.jsx";
 import { isCreatedByUs } from "../lib/provenance";
+import { formatTaughtDate, formatTaughtLabel } from "../lib/taught";
 
 /** @typedef {import("../lib/githubHealth").HealthRecord} HealthRecord */
 
@@ -67,6 +68,11 @@ export default function LessonCard({
   );
   const duration = isSelfStudy ? null : formatDuration(lesson.timeRequired);
   const createdByUs = isCreatedByUs(lesson);
+  // Only lessons with recorded events show this, so it flags the exception
+  // rather than repeating a constant on every card.
+  const taughtAt = lesson.taughtAt ?? [];
+  const taughtShown = taughtAt.slice(0, 2);
+  const taughtMore = taughtAt.length - taughtShown.length;
 
   const prerequisiteLinks = (lesson.prerequisites ?? [])
     .map((prereq) => {
@@ -171,6 +177,22 @@ export default function LessonCard({
                 {link.label}
               </a>
             ))}
+          </div>
+        )}
+
+        {taughtShown.length > 0 && (
+          <div className="lesson-card__taught">
+            <p className="lesson-card__taught-label">Taught at</p>
+            <ul className="lesson-card__taught-list">
+              {taughtShown.map((e) => (
+                <li key={`${e.event}-${e.date}`}>
+                  {formatTaughtLabel(e)} <span className="lesson-card__taught-date">({formatTaughtDate(e.date)})</span>
+                </li>
+              ))}
+            </ul>
+            {taughtMore > 0 && (
+              <p className="lesson-card__taught-more">+{taughtMore} more on the lesson page</p>
+            )}
           </div>
         )}
 

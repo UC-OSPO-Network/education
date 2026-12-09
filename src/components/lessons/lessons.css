@@ -997,3 +997,41 @@
     width: 100%;
   }
 }
+
+/* Where a created lesson has been taught */
+.lesson-card__taught {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.lesson-card__taught-label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.lesson-card__taught-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--text-primary, inherit);
+}
+
+.lesson-card__taught-date {
+  color: var(--text-secondary);
+}
+
+.lesson-card__taught-more {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
