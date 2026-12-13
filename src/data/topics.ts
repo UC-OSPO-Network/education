@@ -138,19 +138,19 @@ export const TOPIC_TERMS: TopicTerm[] = [
         ready: "No prior knowledge.",
       },
       {
-        slug: "your-first-web-contribution",
-        purpose: "Make a real contribution in your browser and see how a pull request works.",
-        ready: "A free GitHub account. No Git installation.",
-      },
-      {
         slug: "introduction-to-git",
         purpose: "Learn to track changes and collaborate with Git on your own computer.",
         ready: "You know what open source is. Plan for several sessions.",
       },
       {
+        slug: "your-first-web-contribution",
+        purpose: "Practice the fork, clone, edit, and pull request workflow on a practice repository.",
+        ready: "A free GitHub account and Git installed on your computer.",
+      },
+      {
         slug: "how-to-contribute-to-open-source",
         purpose: "Find a project that fits your skills and judge whether it is healthy.",
-        ready: "You have made a first contribution or understand how one works.",
+        ready: "You have made a first contribution, or understand how one works.",
       },
       {
         slug: "making-good-pull-requests",
