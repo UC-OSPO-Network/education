@@ -1,0 +1,49 @@
+{
+  "name": "Node.js First Contributions Guide",
+  "slug": "nodejs-first-contributions-guide",
+  "keepStatus": "keepCandidate",
+  "description": "A walkthrough of making a first pull request to the Node.js codebase.",
+  "url": "https://github.com/nodejs/node/blob/main/doc/contributing/first-contributions.md",
+  "repoUrl": "https://github.com/nodejs/node",
+  "domain": "General Open Source",
+  "topic": "Contributing",
+  "subTopic": "Open Source Literacy",
+  "educationalLevel": "Intermediate",
+  "learningResourceType": "guide",
+  "author": "Node.js Project",
+  "provider": "Node.js Project",
+  "license": "",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "first contribution",
+    "pull request",
+    "code review",
+    "node.js"
+  ],
+  "prerequisiteNotes": "A GitHub account and basic Git skills are needed.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Follow a real project's process for a first pull request.\n- Prepare a change for review by project maintainers.",
+  "ospoRelevance": "",
+  "abstract": "This guide from the Node.js project walks a new contributor through finding a first change and getting it through review on a large production codebase.",
+  "dateCreated": "2026-12-12",
+  "creativeWorkStatus": "Active",
+  "audience": "Open Source Contributor, Research Software Engineer / Developer",
+  "roles": [
+    "Contributor"
+  ],
+  "pathways": [
+    "contributing"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Git and GitHub basics",
+  "topics": [
+    "Version Control & Collaborative Development",
+    "Getting Started with Open Source"
+  ],
+  "audiences": [
+    "Open Source Contributor",
+    "Research Software Engineer / Developer"
+  ]
+}

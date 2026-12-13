@@ -1,0 +1,47 @@
+{
+  "name": "Exercism",
+  "slug": "exercism",
+  "keepStatus": "keepCandidate",
+  "description": "Free coding exercises in many languages, with optional feedback from volunteer mentors.",
+  "url": "https://exercism.org/",
+  "repoUrl": "https://github.com/exercism",
+  "domain": "General Open Source",
+  "topic": "Etc., Software Development Best Practices",
+  "subTopic": "Software Development Best Practices",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "path",
+  "author": "Exercism Team",
+  "provider": "Exercism",
+  "license": "",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "coding practice",
+    "mentoring",
+    "exercises"
+  ],
+  "prerequisiteNotes": "A free Exercism account is required.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Solve graded exercises in a language of your choice.\n- Revise a solution after mentor feedback.",
+  "ospoRelevance": "",
+  "abstract": "Exercism is a nonprofit platform of guided coding exercises. Learners work locally or in the browser and can request mentor feedback on their solutions.",
+  "dateCreated": "2026-12-12",
+  "creativeWorkStatus": "Active",
+  "audience": "Research Software Engineer / Developer, Researcher",
+  "roles": [
+    "Contributor"
+  ],
+  "pathways": [
+    "contributing"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Basic programming",
+  "topics": [
+    "Software Design & Engineering Practices"
+  ],
+  "audiences": [
+    "Research Software Engineer / Developer",
+    "Researcher"
+  ]
+}

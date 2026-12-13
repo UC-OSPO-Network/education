@@ -11,7 +11,7 @@ export function formatDuration(duration: string | undefined | null): string {
 
 // Self-study material (guides, references) is read at the learner's own pace,
 // so a "time to teach" badge isn't meaningful — only show it for taught formats.
-export const SELF_STUDY_TYPES = new Set(['guide', 'reference', 'article']);
+export const SELF_STUDY_TYPES = new Set(['guide', 'reference', 'article', 'game', 'lab', 'challenge', 'path']);
 
 export function teachingTime(lesson: { timeRequired?: string | null; learningResourceType?: string | null }): string {
   const type = (lesson.learningResourceType ?? '').toLowerCase().trim();

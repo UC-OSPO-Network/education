@@ -57,9 +57,10 @@ const lessons = defineCollection({
     learnerCategory: z.string().default(''),
 
     educationalLevel: z.enum(['Beginner', 'Intermediate', 'Advanced']).default('Beginner'),
-    // Current active vocab: workshop | course | guide
+    // Current active vocab: workshop | course | guide | game | lab | challenge | path
+    // game/lab/challenge/path are self-paced practice resources (issue #155, #193)
     // Legacy values (tutorial, handout, etc.) retained for back-compat with drop lessons
-    learningResourceType: z.enum(['workshop', 'course', 'guide', 'tutorial', 'presentation', 'handout', 'video lecture', 'e-Learning module', 'quiz', 'exercise']).default('workshop'),
+    learningResourceType: z.enum(['workshop', 'course', 'guide', 'game', 'lab', 'challenge', 'path', 'tutorial', 'presentation', 'handout', 'video lecture', 'e-Learning module', 'quiz', 'exercise']).default('workshop'),
 
     author: z.string().default(''),
     provider: z.string().default(''),

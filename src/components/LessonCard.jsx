@@ -1,9 +1,13 @@
-import { AcademicCapIcon, BookOpenIcon, ChartBarIcon, UserGroupIcon } from "@heroicons/react/24/outline";
+import { AcademicCapIcon, BeakerIcon, BookOpenIcon, ChartBarIcon, FlagIcon, MapIcon, PuzzlePieceIcon, UserGroupIcon } from "@heroicons/react/24/outline";
 
 const TYPE_ICONS = {
   guide:    BookOpenIcon,
   workshop: UserGroupIcon,
   course:   AcademicCapIcon,
+  game:      PuzzlePieceIcon,
+  lab:       BeakerIcon,
+  challenge: FlagIcon,
+  path:      MapIcon,
 };
 import HealthSignalRow from "./HealthSignalRow.jsx";
 import { isCreatedByUs } from "../lib/provenance";

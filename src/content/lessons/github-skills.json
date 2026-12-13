@@ -1,0 +1,52 @@
+{
+  "name": "GitHub Skills",
+  "slug": "github-skills",
+  "keepStatus": "keepCandidate",
+  "description": "Short interactive courses that run inside a real GitHub repository, with automated feedback.",
+  "url": "https://skills.github.com/",
+  "repoUrl": "https://github.com/skills",
+  "domain": "General Open Source",
+  "topic": "Git/Beg. VCS, Contributing",
+  "subTopic": "Contributing",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "lab",
+  "author": "GitHub",
+  "provider": "GitHub",
+  "license": "",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "github",
+    "pull request",
+    "issues",
+    "actions",
+    "interactive"
+  ],
+  "prerequisiteNotes": "A GitHub account is required.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Complete a step-by-step course inside a GitHub repository.\n- Open and merge a pull request on GitHub.",
+  "ospoRelevance": "",
+  "abstract": "GitHub Skills courses open as a repository in your own account. A bot checks each step and replies with the next instruction, so learners practice issues, pull requests, and Actions on real GitHub.",
+  "dateCreated": "2026-12-12",
+  "creativeWorkStatus": "Active",
+  "audience": "Researcher, Research Software Engineer / Developer, Open Source Contributor",
+  "roles": [
+    "Contributor"
+  ],
+  "pathways": [
+    "getting-started",
+    "contributing"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "GitHub account",
+  "topics": [
+    "Version Control & Collaborative Development",
+    "Getting Started with Open Source"
+  ],
+  "audiences": [
+    "Researcher",
+    "Research Software Engineer / Developer",
+    "Open Source Contributor"
+  ]
+}
