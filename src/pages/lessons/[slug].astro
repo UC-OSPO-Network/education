@@ -148,6 +148,11 @@ const hasPrereqs =
             Curated · external resource
           </span>
         )}
+        {lesson.keepStatus === "keepCandidate" && (
+          <span class="lesson-badge lesson-badge--candidate" title="Not yet reviewed by the Education Working Group">
+            Not yet reviewed
+          </span>
+        )}
         {lesson.educationalLevel && (
           <span class="lesson-badge lesson-badge--level">
             {lesson.educationalLevel}

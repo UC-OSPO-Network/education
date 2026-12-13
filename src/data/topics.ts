@@ -27,6 +27,17 @@ export interface TopicTerm {
   description: string;
   /** Closest external authority for formal crosswalk semantics. */
   crosswalk: TopicCrosswalk;
+  /** Optional ordered starting sequence shown on the topic page. */
+  startHere?: StartStep[];
+}
+
+export interface StartStep {
+  /** Slug of a catalog lesson. */
+  slug: string;
+  /** What the learner gains at this step. */
+  purpose: string;
+  /** What the learner needs before starting it. */
+  ready: string;
 }
 
 /** Path of the DefinedTermSet (and the browse-by-topic index). */
@@ -120,6 +131,33 @@ export const TOPIC_TERMS: TopicTerm[] = [
     termCode: "getting-started-with-open-source",
     description: "Orientation for newcomers: what open source is, how licensing and version control work, and how to make a first contribution.",
     crosswalk: { label: "Open Source Guide (GitHub)", uri: "https://opensource.guide/" },
+    startHere: [
+      {
+        slug: "what-is-open-source",
+        purpose: "Learn the basic terms before choosing tools.",
+        ready: "No prior knowledge.",
+      },
+      {
+        slug: "your-first-web-contribution",
+        purpose: "Make a real contribution in your browser and see how a pull request works.",
+        ready: "A free GitHub account. No Git installation.",
+      },
+      {
+        slug: "introduction-to-git",
+        purpose: "Learn to track changes and collaborate with Git on your own computer.",
+        ready: "You know what open source is. Plan for several sessions.",
+      },
+      {
+        slug: "how-to-contribute-to-open-source",
+        purpose: "Find a project that fits your skills and judge whether it is healthy.",
+        ready: "You have made a first contribution or understand how one works.",
+      },
+      {
+        slug: "making-good-pull-requests",
+        purpose: "Write a pull request that maintainers can review and accept.",
+        ready: "You can use Git and have picked a project.",
+      },
+    ],
   },
 ];
 
