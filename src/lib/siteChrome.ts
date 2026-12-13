@@ -115,7 +115,7 @@ const footerSocial: Array<ChromeLink & { icon: string }> = [
   },
   {
     label: "RSS",
-    href: "https://ucospo.net/atom.xml",
+    href: "https://ucospo.net/education/rss.xml",
     icon: "/icons/rss.svg",
     external: true,
   },

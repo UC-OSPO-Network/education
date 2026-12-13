@@ -20,11 +20,13 @@ function nonEmpty(value: unknown): boolean {
 }
 
 const data: Record<string, unknown> = {
-  "@context": "https://schema.org",
+  "@context": ["https://schema.org", { dct: "http://purl.org/dc/terms/" }],
   "@type": "LearningResource",
-  // Bioschemas TrainingMaterial is a profile of LearningResource, declared with
-  // conformsTo rather than as a type.
-  conformsTo: {
+  // Identifies the resource itself, apart from the catalog page that describes it.
+  "@id": `${canonicalUrl}#resource`,
+  // Bioschemas TrainingMaterial is a profile of LearningResource. The profile is
+  // declared with the Dublin Core conformsTo property, not as a type.
+  "dct:conformsTo": {
     "@type": "CreativeWork",
     "@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE",
   },
@@ -40,7 +42,7 @@ if (nonEmpty(lesson.keywords)) data.keywords = lesson.keywords;
 
 // Controlled topics go in `about` as DefinedTerms referencing the published
 // term set; raw free-text stays in `keywords`. Each term @id resolves to its
-// landing page, where the external crosswalk (skos:closeMatch) is published.
+// landing page, where the source that informed the term is published.
 const aboutTerms = lesson.topics
   .map((name) => topicByName(name))
   .filter((t): t is NonNullable<typeof t> => t !== undefined)
@@ -60,7 +62,15 @@ if (nonEmpty(lesson.author)) {
   if (agents.length === 1) data.author = agents[0];
   else if (agents.length > 1) data.author = agents;
 }
-if (nonEmpty(lesson.learningObjectives)) data.teaches = lesson.learningObjectives;
+// One string per outcome. Lines that are not bullets (the lead-in sentence) are skipped.
+const outcomes = (lesson.learningObjectives ?? "")
+  .split("\n")
+  .map((l) => l.trim())
+  .filter((l) => l.startsWith("- ") || l.startsWith("* "))
+  .map((l) => l.slice(2).trim())
+  .filter(Boolean);
+if (outcomes.length > 0) data.teaches = outcomes;
+else if (nonEmpty(lesson.learningObjectives)) data.teaches = lesson.learningObjectives.trim();
 
 // Provenance: we always publish the structured data (sdPublisher). For curated
 // external resources, point sameAs at the canonical source and credit the
@@ -81,20 +91,19 @@ const educationalAudience = [
   ...(taught ? [{ "@type": "EducationalAudience", educationalRole: "teacher" }] : []),
 ];
 
-if (lesson.roles.length > 0) {
-  data.audience = [
-    ...educationalAudience,
-    ...lesson.roles.map((role) => ({ "@type": "Audience", audienceType: role })),
-  ];
-} else {
-  data.audience = educationalAudience;
-}
+// "Designed for" personas (the visible audience) and the role the lesson builds toward.
+const audienceTypes = [...new Set([...(lesson.audiences ?? []), ...lesson.roles])];
+data.audience = [
+  ...educationalAudience,
+  ...audienceTypes.map((type) => ({ "@type": "Audience", audienceType: type })),
+];
 
 const prereqLabels = lesson.prerequisites
   .filter((p) => p.type !== "text")
   .map((p) => p.label || p.value)
   .filter(Boolean);
 if (prereqLabels.length > 0) data.competencyRequired = prereqLabels;
+else if (nonEmpty(lesson.competencyRequired)) data.competencyRequired = lesson.competencyRequired;
 ---
 
 <script type="application/ld+json" set:html={JSON.stringify(data)} />

@@ -3,10 +3,12 @@ import { renderApa, renderBibtex, type NormalizedCitation } from "../lib/citatio
 
 interface Props {
   lessonSlug: string;
+  lessonName?: string;
   citation: NormalizedCitation;
 }
 
-const { lessonSlug, citation } = Astro.props;
+const { lessonSlug, lessonName, citation } = Astro.props;
+const coversMore = citation.source === "cff" && lessonName && citation.title !== lessonName;
 
 const apaCitation = renderApa(citation);
 const bibtexCitation = renderBibtex(citation, lessonSlug);
@@ -19,6 +21,7 @@ const bibtexDownloadHref = `data:text/plain;charset=utf-8,${encodeURIComponent(b
   {citation.source === 'cff' && (
     <p class="lesson-cite-note">
       Metadata from <code>CITATION.cff</code>.
+      {coversMore && <> This cites “{citation.title},” the work this lesson is part of.</>}
     </p>
   )}
 
