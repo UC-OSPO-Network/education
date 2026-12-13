@@ -2,7 +2,7 @@
   "name": "What is Open Source?",
   "slug": "what-is-open-source",
   "keepStatus": "keep",
-  "description": "An introduction to the four freedoms of software, the benefits of FOSS in education and industry, and the core principles of transparency and community.",
+  "description": "A short section of the Open Source Guides' \"Starting an Open Source Project\". It explains what open source means, the permissions it grants, and how those permissions depend on an open source license.",
   "url": "https://opensource.guide/starting-a-project/#what-does-open-source-mean",
   "domain": "General Open Source",
   "topic": "Open Source Literacy",
@@ -42,7 +42,6 @@
   "competencyRequired": "",
   "topics": [
     "Licensing, Copyright & Reuse",
-    "Version Control & Collaborative Development",
     "Getting Started with Open Source"
   ],
   "audiences": [

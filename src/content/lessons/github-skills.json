@@ -1,10 +1,10 @@
 {
-  "name": "GitHub Skills",
+  "name": "GitHub Skills: Introduction to GitHub",
   "slug": "github-skills",
   "keepStatus": "keepCandidate",
-  "description": "Short interactive courses that run inside a real GitHub repository, with automated feedback.",
-  "url": "https://skills.github.com/",
-  "repoUrl": "https://github.com/skills",
+  "description": "A short GitHub Skills exercise that introduces repositories, branches, commits, and pull requests. Automated feedback runs in your own copy of the exercise repository.",
+  "url": "https://github.com/skills/introduction-to-github",
+  "repoUrl": "https://github.com/skills/introduction-to-github",
   "domain": "General Open Source",
   "topic": "Git/Beg. VCS, Contributing",
   "subTopic": "Contributing",
@@ -12,7 +12,7 @@
   "learningResourceType": "lab",
   "author": "GitHub",
   "provider": "GitHub",
-  "license": "",
+  "license": "https://opensource.org/license/mit",
   "timeRequired": "",
   "inLanguage": [
     "en"
@@ -20,14 +20,14 @@
   "keywords": [
     "github",
     "pull request",
-    "issues",
-    "actions",
+    "branches",
+    "commits",
     "interactive"
   ],
-  "prerequisiteNotes": "A GitHub account is required.",
-  "learningObjectives": "After this resource, the learner should be able to:\n- Complete a step-by-step course inside a GitHub repository.\n- Open and merge a pull request on GitHub.",
+  "prerequisiteNotes": "A GitHub account is required. The exercise runs in a copy of the exercise repository under your account and uses GitHub Actions.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Create a branch and commit a Markdown file.\n- Open and merge a pull request.\n- Explain what repositories, branches, and commits are.",
   "ospoRelevance": "",
-  "abstract": "GitHub Skills courses open as a repository in your own account. A bot checks each step and replies with the next instruction, so learners practice issues, pull requests, and Actions on real GitHub.",
+  "abstract": "In this GitHub Skills exercise learners copy an exercise repository, make a short Markdown file for a profile README, and open and merge a pull request. GitHub Actions in the copy gives step-by-step feedback. GitHub describes it as taking less than one hour. A separate entry covers the supply chain exercise.",
   "dateCreated": "2026-12-12",
   "creativeWorkStatus": "Active",
   "audience": "Researcher, Research Software Engineer / Developer, Open Source Contributor",
@@ -39,7 +39,7 @@
     "contributing"
   ],
   "prerequisites": [],
-  "competencyRequired": "GitHub account",
+  "competencyRequired": "A GitHub account",
   "topics": [
     "Version Control & Collaborative Development",
     "Getting Started with Open Source"
