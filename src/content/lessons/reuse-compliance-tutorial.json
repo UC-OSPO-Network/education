@@ -1,0 +1,49 @@
+{
+  "name": "REUSE: How to Become Compliant",
+  "slug": "reuse-compliance-tutorial",
+  "keepStatus": "keepCandidate",
+  "description": "Add copyright and license information to example files and check it with the reuse tool.",
+  "url": "https://reuse.software/tutorial/",
+  "repoUrl": "https://github.com/fsfe/reuse-website",
+  "domain": "General Open Source",
+  "topic": "Legal",
+  "subTopic": "Licensing",
+  "educationalLevel": "Intermediate",
+  "learningResourceType": "lab",
+  "author": "Free Software Foundation Europe",
+  "provider": "FSFE",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "licensing",
+    "spdx",
+    "reuse",
+    "copyright"
+  ],
+  "prerequisiteNotes": "The REUSE tool must be installed locally.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Add SPDX license and copyright tags to files.\n- Run `reuse lint` and fix what it reports.",
+  "ospoRelevance": "",
+  "abstract": "The Free Software Foundation Europe's REUSE tutorial. Learners annotate files with copyright and SPDX license identifiers and run `reuse lint` to check the result. It teaches how to declare a license. It does not teach how to choose one or check compatibility.",
+  "dateCreated": "2026-12-13",
+  "creativeWorkStatus": "Active",
+  "audience": "Librarian / Information Professional, Researcher, Research Software Engineer / Developer",
+  "roles": [
+    "Maintainer"
+  ],
+  "pathways": [
+    "maintaining"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Command-line basics",
+  "topics": [
+    "Licensing, Copyright & Reuse"
+  ],
+  "audiences": [
+    "Librarian / Information Professional",
+    "Researcher",
+    "Research Software Engineer / Developer"
+  ]
+}
