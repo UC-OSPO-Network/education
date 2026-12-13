@@ -71,7 +71,8 @@
   "domain": "General Open Source",
   "repoUrl": "https://github.com/github/opensource.guide",
   "roles": [
-    "Contributor"
+    "Maintainer",
+    "Project Lead"
   ],
   "pathways": [
     "strategic"

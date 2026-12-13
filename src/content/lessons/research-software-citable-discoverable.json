@@ -2,7 +2,7 @@
   "name": "Sharing Research Software: Citable, Discoverable, and Reproducible",
   "slug": "research-software-citable-discoverable",
   "keepStatus": "keep",
-  "description": "Practical, low-barrier approaches to making research software citable, discoverable, and reusable — including CITATION.cff, licensing, metadata, and FAIR principles.",
+  "description": "A browser-based workshop for library, OSPO, and research-support staff. Learners improve a demo repository with a license, a CITATION.cff file, a versioned release with a DOI, and discoverability metadata. A local pixi episode is optional.",
   "url": "https://ucospo.net/research-software-citable-discoverable/",
   "topic": "Research Software",
   "subTopic": "Reproducible Research",
@@ -23,7 +23,7 @@
     "open source license"
   ],
   "sortingId": "56",
-  "prerequisiteNotes": "",
+  "prerequisiteNotes": "The core lesson needs only a GitHub account and a web browser. Local Git and pixi are needed only for the optional environment episode.",
   "learningObjectives": "After this lesson, the learner should be able to:\n- Explain why research software requires citation and attribution\n- Add and validate a CITATION.cff file in a repository\n- Select and implement an appropriate open source license\n- Enhance software visibility through documentation and metadata improvements\n- Connect these practices to FAIR principles for research software\n- Manage reproducible environments using lightweight tools such as pixi",
   "ospoRelevance": "Core",
   "abstract": "This lesson introduces researchers — including graduate students, research staff, and librarians — to high-impact, low-effort practices for making research software more citable and discoverable. Topics include CITATION.cff files, open source licensing, metadata improvement, reproducible environments with pixi, and connecting these practices to FAIR principles.",
@@ -33,7 +33,7 @@
   "about": "",
   "accessibilitySummary": "",
   "audience": "Researchers, Graduate Students, Research Software Engineers, Librarians",
-  "competencyRequired": "Git, Open source basics",
+  "competencyRequired": "A GitHub account and a web browser",
   "contributor": "",
   "creativeWorkStatus": "Active",
   "datePublished": "2025-12-04",
@@ -55,16 +55,7 @@
   "pathways": [
     "contributing"
   ],
-  "prerequisites": [
-    {
-      "type": "lesson",
-      "value": "introduction-to-git"
-    },
-    {
-      "type": "lesson",
-      "value": "understanding-software-licensing"
-    }
-  ],
+  "prerequisites": [],
   "provider": "UC OSPO Network",
   "topics": [
     "Licensing, Copyright & Reuse",

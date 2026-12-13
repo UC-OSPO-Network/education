@@ -3,7 +3,7 @@
   "slug": "unit-testing-and-tdd-in-python",
   "keepStatus": "keep",
   "description": "This lesson covers how to write and run unit tests in Python, including an introduction to test-driven development (TDD) and its benefits.",
-  "url": "https://intersect-training.org/testing/instructor/",
+  "url": "https://intersect-training.org/testing/",
   "topic": "Etc., Software Development Best Practices",
   "subTopic": "Testing",
   "educationalLevel": "Intermediate",

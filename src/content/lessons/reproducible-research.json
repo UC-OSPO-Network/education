@@ -2,7 +2,7 @@
   "name": "Reproducible Research",
   "slug": "reproducible-research",
   "keepStatus": "keep",
-  "description": "A comprehensive reference guide covering all aspects of reproducible research — version control, testing, data management, CI/CD, open research, licensing, and more. Part of The Turing Way open handbook.",
+  "description": "A reference guide to reproducible research: version control, testing, data management, CI/CD, open research, licensing, and more. It is a section of The Turing Way handbook, so choose the chapters you need.",
   "url": "https://book.the-turing-way.org/reproducible-research/reproducible-research",
   "topic": "Research",
   "subTopic": "Reproducible Research",
@@ -20,17 +20,17 @@
     "version control"
   ],
   "sortingId": "25",
-  "prerequisiteNotes": "No programming experience needed. It would be best for a student who has experience with research papers and research projects and wants to detailed understanding of terms and concepts, but that is not necessary No programming experience needed.  It would be best for a student who has experience with research papers and research projects and wants to detailed understanding of terms and concepts, but that is not necessary.",
+  "prerequisiteNotes": "No programming experience is needed to read the guide. It helps to have worked on research papers or projects, but that is not required.",
   "learningObjectives": "After this lesson, the learner should be able to:\n- Explain the principles and importance of reproducible research\n- Apply best practices for data management and version control in research\n- Demonstrate how to use Git and other tools to ensure research reproducibility\n- Identify strategies for documenting research workflows and methodologies\n- Recognize ethical considerations in reproducible research practices",
   "ospoRelevance": "High",
   "abstract": "This lesson introduces the concept of reproducible research, explaining best practices and tools to ensure that scientific results can be replicated by others.",
   "dateCreated": "2020-03-01",
   "dateModified": "2023-06-20",
-  "timeRequired": "PT1H",
+  "timeRequired": "",
   "about": "",
   "accessibilitySummary": "",
   "audience": "Researchers, Open Science Contributors, Software Developers",
-  "competencyRequired": "Git",
+  "competencyRequired": "No blanket programming prerequisite for reading. Requirements vary by chapter.",
   "contributor": "",
   "creativeWorkStatus": "Active",
   "datePublished": "2020-04-01",
@@ -52,12 +52,7 @@
   "pathways": [
     "contributing"
   ],
-  "prerequisites": [
-    {
-      "type": "lesson",
-      "value": "introduction-to-git"
-    }
-  ],
+  "prerequisites": [],
   "provider": "The Turing Way",
   "topics": [
     "Open Science, FAIR & Research Software Metadata",

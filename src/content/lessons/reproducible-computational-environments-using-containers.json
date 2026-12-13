@@ -1,8 +1,8 @@
 {
-  "name": "Reproducible Computational Environments using Containers",
+  "name": "Reproducible Computational Environments: Introduction to Podman or Docker",
   "slug": "reproducible-computational-environments-using-containers",
   "keepStatus": "keep",
-  "description": "This session aims to introduce the use of Docker containers with the goal of using them to effect reproducible computational environments. Such environments are useful for ensuring reproducible research outputs, for example.",
+  "description": "Use Podman or Docker to create and share reproducible computational environments on your own computer. The lesson starts from the basics of containers.",
   "url": "https://carpentries-incubator.github.io/docker-introduction/",
   "topic": "DevOps",
   "subTopic": "Reproducible Research",
@@ -20,7 +20,7 @@
     "open science"
   ],
   "sortingId": "32",
-  "prerequisiteNotes": "reproducible-research",
+  "prerequisiteNotes": "You will install Podman or Docker. See the lesson's setup page.",
   "learningObjectives": "After this lesson, the learner should be able to:\n- Explain the concept of containerization and its role in reproducible research\n- Demonstrate how to create and manage Docker containers for research environments\n- Apply containerization to ensure computational reproducibility\n- Identify best practices for sharing reproducible environments\n- Recognize the benefits of containers for research collaboration",
   "ospoRelevance": "Moderate",
   "abstract": "This session aims to introduce the use of Docker containers with the goal of using them to effect reproducible computational environments. Such environments are useful for ensuring reproducible research outputs, for example.",
@@ -30,7 +30,7 @@
   "about": "",
   "accessibilitySummary": "",
   "audience": "Researchers, Graduate Students",
-  "competencyRequired": "Command line, Docker",
+  "competencyRequired": "Basic familiarity with a command shell and a text editor.",
   "contributor": "",
   "creativeWorkStatus": "Under development",
   "datePublished": "2025-12-23",
@@ -52,12 +52,7 @@
   "pathways": [
     "contributing"
   ],
-  "prerequisites": [
-    {
-      "type": "lesson",
-      "value": "introduction-to-docker-for-research-note-this-is-now-called-introduction-to-docker-and-podman"
-    }
-  ],
+  "prerequisites": [],
   "provider": "The Carpentries Incubator",
   "topics": [
     "Open Science, FAIR & Research Software Metadata",

@@ -2,7 +2,7 @@
   "name": "Collaboration in Open Research Projects",
   "slug": "collaboration-in-open-research-projects",
   "keepStatus": "keep",
-  "description": "A comprehensive reference guide covering collaboration practices in open research — community setup, GitHub workflows, code review, meetings and events, leadership, and research infrastructure roles. Part of The Turing Way open handbook.",
+  "description": "A reference guide to collaboration in open research: community setup, GitHub workflows, code review, meetings and events, leadership, and research infrastructure roles. It is a section of The Turing Way handbook, so start with the chapter closest to your task.",
   "url": "https://book.the-turing-way.org/collaboration/collaboration",
   "topic": "Git/Beg. VCS, Community, Research",
   "subTopic": "Community Management",
@@ -27,11 +27,11 @@
   "abstract": "This lesson focuses on collaboration in open science and research projects, introducing best practices for working in teams, sharing code, and managing contributions using Git and GitHub.",
   "dateCreated": "2020-04-01",
   "dateModified": "2023-05-20",
-  "timeRequired": "PT1H",
+  "timeRequired": "",
   "about": "",
   "accessibilitySummary": "",
   "audience": "Researchers, Open Science Contributors, Software Developers",
-  "competencyRequired": "Git, GitHub",
+  "competencyRequired": "No blanket prerequisite. Requirements vary by chapter.",
   "contributor": "",
   "creativeWorkStatus": "Active",
   "datePublished": "2020-05-01",
@@ -53,12 +53,7 @@
   "pathways": [
     "contributing"
   ],
-  "prerequisites": [
-    {
-      "type": "lesson",
-      "value": "introduction-to-git"
-    }
-  ],
+  "prerequisites": [],
   "provider": "The Turing Way",
   "topics": [
     "Open Science, FAIR & Research Software Metadata",
