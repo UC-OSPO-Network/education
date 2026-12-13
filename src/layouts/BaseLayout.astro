@@ -79,6 +79,17 @@ const sidebarItems = siteChrome.nav.map((item) => ({
     <link rel="alternate" type="application/rss+xml" title="UC OSPO Education: new lessons" href={`${Astro.site?.origin ?? ""}${import.meta.env.BASE_URL}rss.xml`} />
     <title>{title} | UC OSPO Education</title>
     <slot name="head" />
+    {import.meta.env.PROD && (
+      <Fragment>
+        <!-- Cloudflare Web Analytics: cookie-free page-visit counts, no personal data -->
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "40caad045dd54bb19e4e70b69f9f83ce"}'
+        ></script>
+      </Fragment>
+    )}
   </head>
   <body>
     <div class="site-shell">
