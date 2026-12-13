@@ -1,0 +1,54 @@
+{
+    "name": "Version Control with Git",
+    "slug": "version-control-with-git",
+    "keepStatus": "keepCandidate",
+    "description": "The Software Carpentry introduction to Git: track changes, explore history, and collaborate through GitHub, with episodes on open science, licensing, and citation.",
+    "url": "https://swcarpentry.github.io/git-novice/",
+    "repoUrl": "https://github.com/swcarpentry/git-novice",
+    "domain": "General Open Source",
+    "topic": "Git/Beg. VCS",
+    "subTopic": "Version Control Basics",
+    "educationalLevel": "Beginner",
+    "learningResourceType": "workshop",
+    "author": "The Carpentries",
+    "provider": "The Carpentries",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "timeRequired": "PT3H12M",
+    "inLanguage": [
+        "en"
+    ],
+    "keywords": [
+        "git",
+        "version control",
+        "github",
+        "collaboration",
+        "conflicts",
+        "licensing",
+        "citation"
+    ],
+    "prerequisiteNotes": "You need Git installed and a GitHub account. The lesson uses Git from the Unix shell. Some shell experience is expected but not mandatory.",
+    "learningObjectives": "After this lesson, the learner should be able to:\n- Create a repository and track changes with Git.\n- Explore the history of a project and ignore files that should not be tracked.\n- Collaborate through remotes on GitHub and resolve conflicts.\n- Explain how open science, licensing, and citation relate to a repository.",
+    "ospoRelevance": "",
+    "abstract": "A stable Software Carpentry lesson, taught in workshops for more than a decade. It starts with a small project and works through creating a repository, tracking changes, history, remotes on GitHub, collaboration, and conflicts. Later episodes cover open science, licensing, citation, and hosting. An optional supplemental episode shows Git from RStudio.",
+    "dateCreated": "2026-12-13",
+    "creativeWorkStatus": "Active",
+    "audience": "Researcher, Research Software Engineer / Developer, Librarian / Information Professional, Educator",
+    "roles": [
+        "Contributor"
+    ],
+    "pathways": [],
+    "prerequisites": [],
+    "competencyRequired": "Some shell experience is expected but not mandatory.",
+    "topics": [
+        "Version Control & Collaborative Development",
+        "Getting Started with Open Source",
+        "Licensing, Copyright & Reuse",
+        "Open Science, FAIR & Research Software Metadata"
+    ],
+    "audiences": [
+        "Researcher",
+        "Research Software Engineer / Developer",
+        "Librarian / Information Professional",
+        "Educator"
+    ]
+}
