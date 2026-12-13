@@ -18,11 +18,14 @@ export function normalizeCitation(params: {
   lessonAuthor?: string;
   lessonUrl?: string;
   repoUrl?: string;
+  /** Year from lesson metadata (published, created, or modified); "n.d." when absent. */
+  lessonYear?: string;
   cffCitation?: Citation | null;
   provider?: { name: string; url: string } | null;
   publisher?: string;
 }): NormalizedCitation {
   const publisher = params.publisher ?? 'UC OSPO Network';
+  const metadataYear = params.lessonYear || 'n.d.';
 
   if (params.cffCitation?.source === 'cff' && params.cffCitation.authors.length > 0) {
     return {
@@ -44,7 +47,7 @@ export function normalizeCitation(params: {
       source: 'metadata',
       title: params.lessonName,
       authors: [{ name: params.lessonAuthor }],
-      year: String(new Date().getFullYear()),
+      year: metadataYear,
       version: null,
       doi: null,
       url: params.lessonUrl?.trim() || params.repoUrl?.trim() || '',
@@ -57,7 +60,7 @@ export function normalizeCitation(params: {
       source: 'metadata',
       title: params.lessonName,
       authors: [{ name: params.provider.name }],
-      year: String(new Date().getFullYear()),
+      year: metadataYear,
       version: null,
       doi: null,
       url: params.lessonUrl?.trim() || params.repoUrl?.trim() || params.provider.url,
@@ -69,7 +72,7 @@ export function normalizeCitation(params: {
     source: 'metadata',
     title: params.lessonName,
     authors: [],
-    year: String(new Date().getFullYear()),
+    year: metadataYear,
     version: null,
     doi: null,
     url: params.lessonUrl?.trim() || params.repoUrl?.trim() || '',
@@ -116,7 +119,8 @@ export function renderBibtex(c: NormalizedCitation, id: string): string {
       ? c.authors.map(formatAuthorBibtex).join(' and ')
       : `{${c.publisher}}`;
   const safeId = id.replace(/-/g, '_');
-  return `@misc{${safeId}_${c.year},
+  const keyYear = /^\d{4}$/.test(c.year) ? `_${c.year}` : '';
+  return `@misc{${safeId}${keyYear},
   author    = {${authors}},
   title     = {${c.title}},
   year      = {${c.year}},

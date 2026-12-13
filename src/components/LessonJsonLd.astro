@@ -2,6 +2,7 @@
 import type { Lesson } from "../lib/lessons";
 import { isCreatedByUs, CREATOR_ORG } from "../lib/provenance";
 import { topicByName, termId, termSetId } from "../data/topics";
+import { authorAgents } from "../lib/authors";
 
 interface Props {
   lesson: Lesson;
@@ -19,8 +20,14 @@ function nonEmpty(value: unknown): boolean {
 }
 
 const data: Record<string, unknown> = {
-  "@context": ["https://schema.org", "https://bioschemas.org"],
-  "@type": "TrainingMaterial",
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  // Bioschemas TrainingMaterial is a profile of LearningResource, declared with
+  // conformsTo rather than as a type.
+  conformsTo: {
+    "@type": "CreativeWork",
+    "@id": "https://bioschemas.org/profiles/TrainingMaterial/1.0-RELEASE",
+  },
 };
 
 if (nonEmpty(lesson.name)) data.name = lesson.name;
@@ -48,7 +55,11 @@ if (aboutTerms.length > 0) data.about = aboutTerms;
 if (nonEmpty(lesson.timeRequired)) data.timeRequired = lesson.timeRequired;
 if (nonEmpty(lesson.inLanguage)) data.inLanguage = lesson.inLanguage;
 if (nonEmpty(lesson.license)) data.license = lesson.license;
-if (nonEmpty(lesson.author)) data.author = { "@type": "Person", name: lesson.author };
+if (nonEmpty(lesson.author)) {
+  const agents = authorAgents(lesson.author);
+  if (agents.length === 1) data.author = agents[0];
+  else if (agents.length > 1) data.author = agents;
+}
 if (nonEmpty(lesson.learningObjectives)) data.teaches = lesson.learningObjectives;
 
 // Provenance: we always publish the structured data (sdPublisher). For curated

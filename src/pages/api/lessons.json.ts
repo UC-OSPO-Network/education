@@ -3,6 +3,24 @@ import { getLessons } from '../../lib/lessons';
 import type { HealthSnapshot } from '../../lib/githubHealth';
 import githubHealthRaw from '../../data/github-health.json';
 import { absoluteUrl } from '../../lib/urls';
+import { topicByName, termId } from '../../data/topics';
+import { execSync } from 'node:child_process';
+import pkg from '../../../package.json';
+
+// Bump when a field is renamed, removed, or changes type.
+const SCHEMA_VERSION = '1.0.0';
+
+function gitSha(): string | null {
+  const fromCi = process.env.GITHUB_SHA;
+  if (fromCi) return fromCi.slice(0, 7);
+  try {
+    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] })
+      .toString()
+      .trim();
+  } catch {
+    return null;
+  }
+}
 
 const healthData = githubHealthRaw as unknown as HealthSnapshot;
 
@@ -28,6 +46,14 @@ export const GET: APIRoute = async (context) => {
         educationalLevel: l.educationalLevel || null,
         learningResourceType: l.learningResourceType || null,
         keywords: l.keywords,
+        topics: l.topics.map((name) => {
+          const t = topicByName(name);
+          return {
+            id: t ? termId(context.site, t.termCode) : null,
+            termCode: t?.termCode ?? null,
+            name,
+          };
+        }),
         author: l.author || null,
         license: l.license || null,
         timeRequired: l.timeRequired || null,
@@ -38,6 +64,8 @@ export const GET: APIRoute = async (context) => {
               stars: health.stars ?? 0,
               forks: health.forks ?? 0,
               contributors: health.contributorCount ?? null,
+              // true when the GitHub API page cap (100) was hit: the real count is higher
+              contributorsTruncated: health.contributorCountTruncated ?? false,
               openIssues: health.openIssues ?? 0,
               archived: health.archived ?? false,
               license: health.license ?? null,
@@ -51,7 +79,16 @@ export const GET: APIRoute = async (context) => {
       };
     });
 
-  return new Response(JSON.stringify({ lessons: catalog }, null, 2), {
+  const sha = gitSha();
+  const body = {
+    schemaVersion: SCHEMA_VERSION,
+    releaseId: sha ? `${pkg.version}+${sha}` : pkg.version,
+    // GitHub health fields (stars, contributors, pushedAt) are a snapshot from this date
+    githubHealthFetchedAt: healthData.fetchedAt ?? null,
+    lessons: catalog,
+  };
+
+  return new Response(JSON.stringify(body, null, 2), {
     headers: {
       'Content-Type': 'application/json',
       'Access-Control-Allow-Origin': '*',

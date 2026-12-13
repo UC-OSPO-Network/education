@@ -6,6 +6,7 @@ import { getLessons, getActiveLessons, getRelatedLessons, type Lesson, teachingT
 import { formatTaughtDate } from "../../lib/taught";
 import { lookupProvider } from "../../lib/providers";
 import { normalizeCitation } from "../../lib/citation";
+import { CREATOR_ORG } from "../../lib/provenance";
 import { getCollection } from "astro:content";
 import githubHealthRaw from "../../data/github-health.json";
 import type { HealthSnapshot } from "../../lib/githubHealth";
@@ -60,8 +61,11 @@ const normalizedCitation = normalizeCitation({
   lessonAuthor: lesson.author,
   lessonUrl: lesson.url,
   repoUrl: lesson.repoUrl,
+  lessonYear: (lesson.datePublished || lesson.dateCreated || lesson.dateModified || "").slice(0, 4),
   cffCitation: repoHealth?.citation ?? null,
   provider: provider,
+  // Same publisher as the JSON-LD: us for lessons we created, else the source provider.
+  publisher: isCreatedByUs(lesson) ? CREATOR_ORG : lesson.provider || provider?.name || undefined,
 });
 
 // URL prerequisites to display alongside internal lesson links
