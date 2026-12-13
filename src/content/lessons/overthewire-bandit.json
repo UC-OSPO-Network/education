@@ -1,0 +1,49 @@
+{
+  "name": "OverTheWire: Bandit",
+  "slug": "overthewire-bandit",
+  "keepStatus": "keepCandidate",
+  "description": "A wargame that teaches Linux shell basics by asking you to log in and find the password for the next level.",
+  "url": "https://overthewire.org/wargames/bandit/",
+  "repoUrl": "",
+  "domain": "General Open Source",
+  "topic": "Security",
+  "subTopic": "Security",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "game",
+  "author": "OverTheWire Project",
+  "provider": "OverTheWire",
+  "license": "",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "linux",
+    "shell",
+    "ssh",
+    "wargame",
+    "security"
+  ],
+  "prerequisiteNotes": "You need a terminal with an SSH client.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Use the shell to find files, read text, and connect over SSH.\n- Work through a series of escalating shell tasks.",
+  "ospoRelevance": "",
+  "abstract": "Bandit is the beginner game in the OverTheWire wargames. Each level is a shell task on a remote server, and solving it reveals the password to the next level.",
+  "dateCreated": "2026-12-12",
+  "creativeWorkStatus": "Active",
+  "audience": "Research Software Engineer / Developer, Researcher",
+  "roles": [
+    "Maintainer"
+  ],
+  "pathways": [
+    "maintaining"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Access to a terminal with SSH",
+  "topics": [
+    "Security & Supply Chain"
+  ],
+  "audiences": [
+    "Research Software Engineer / Developer",
+    "Researcher"
+  ]
+}

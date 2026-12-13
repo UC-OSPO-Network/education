@@ -1,0 +1,48 @@
+{
+  "name": "picoCTF",
+  "slug": "picoctf",
+  "keepStatus": "keepCandidate",
+  "description": "A free capture-the-flag platform from Carnegie Mellon University for learning security by solving puzzles.",
+  "url": "https://picoctf.org/",
+  "repoUrl": "https://github.com/picoCTF",
+  "domain": "General Open Source",
+  "topic": "Security",
+  "subTopic": "Security",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "challenge",
+  "author": "picoCTF Team",
+  "provider": "picoCTF",
+  "license": "",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "security",
+    "capture the flag",
+    "ctf",
+    "practice"
+  ],
+  "prerequisiteNotes": "A free picoCTF account is required.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Solve beginner security puzzles.\n- Describe common classes of software vulnerability.",
+  "ospoRelevance": "",
+  "abstract": "picoCTF offers security puzzles in categories such as web, cryptography, and forensics. Learners practice in a browser and can work through past challenges at any time.",
+  "dateCreated": "2026-12-12",
+  "creativeWorkStatus": "Active",
+  "audience": "Research Software Engineer / Developer, Open Source Contributor",
+  "roles": [
+    "Maintainer"
+  ],
+  "pathways": [
+    "maintaining"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Basic command-line use",
+  "topics": [
+    "Security & Supply Chain"
+  ],
+  "audiences": [
+    "Research Software Engineer / Developer",
+    "Open Source Contributor"
+  ]
+}

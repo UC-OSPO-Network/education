@@ -21,6 +21,10 @@ const TYPE_DEFINITIONS: Record<string, string> = {
   guide: "Self-study reading or reference, worked through at your own pace.",
   workshop: "Hands-on and designed to be taught, with active exercises.",
   course: "A structured, multi-part curriculum, often taught over several sessions.",
+  game: "A game that teaches by play. No instructor needed.",
+  lab: "A guided, hands-on environment where you do the task yourself, often with automated feedback.",
+  challenge: "Problems to solve on your own, such as exercises or capture-the-flag puzzles.",
+  path: "An ordered sequence of exercises or resources to follow at your own pace.",
 };
 
 // "Designed for" (audience) and "OSS Role" (competency outcome) answer different

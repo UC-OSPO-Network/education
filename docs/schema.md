@@ -105,10 +105,17 @@ Assumed prior knowledge level. Values:
 Calibrate against the lesson's actual prerequisites, not the provider's self-reported level, which is often optimistic.
 
 **`learningResourceType`** (enum, required)
-Format and scope of the resource. Active vocabulary (three values):
+Format and scope of the resource. Active vocabulary (seven values). The first three are formats we teach or read. The last four are self-paced practice resources:
 * `workshop` — instructor-led, structured, self-contained, up to 4 hours. Has exercises and clear learning objectives. Typical Carpentries or INTERSECT lesson. This is the default.
 * `course` — multi-day or multi-module sequence, more than 4 hours total. Often has its own syllabus. Examples: full Software Carpentry curriculum, 8-module certificate programs.
 * `guide` — reference material, handbook chapters, or curated reading. Not instructor-led. Learner navigates at their own pace. Examples: The Turing Way chapters, OSG Open Source Guides.
+
+* `game` — a game that teaches by play. No instructor, no fixed duration. Example: Oh My Git!
+* `lab` — a guided hands-on environment where the learner does the task, often with automated feedback. Example: GitHub Skills.
+* `challenge` — problems the learner solves alone, such as exercises or capture-the-flag puzzles. Example: picoCTF.
+* `path` — an ordered sequence of exercises or resources followed at the learner's own pace. Example: Exercism.
+
+Practice resources enter as `keepStatus: keepCandidate`. Before promotion to `keep`, check audience fit, cost, account requirements, setup friction, and license. They take no `timeRequired` and cannot list the `Educator` audience.
 
 Legacy values (`tutorial`, `handout`, `presentation`, `video lecture`, etc.) remain in the schema for back-compat with drop-status records. Do not assign them to new or promoted lessons.
 

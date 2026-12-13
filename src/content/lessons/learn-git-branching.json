@@ -1,0 +1,49 @@
+{
+  "name": "Learn Git Branching",
+  "slug": "learn-git-branching",
+  "keepStatus": "keepCandidate",
+  "description": "A visual, in-browser set of Git challenges that you solve by typing commands.",
+  "url": "https://learngitbranching.js.org/",
+  "repoUrl": "https://github.com/pcottle/learnGitBranching",
+  "domain": "General Open Source",
+  "topic": "Git/Beg. VCS",
+  "subTopic": "Version Control Basics",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "challenge",
+  "author": "Peter Cottle",
+  "provider": "Learn Git Branching",
+  "license": "",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "git",
+    "branching",
+    "rebase",
+    "interactive"
+  ],
+  "prerequisiteNotes": "",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Use branch, merge, and rebase to reach a target commit graph.\n- Read a commit graph and describe how it changed.",
+  "ospoRelevance": "",
+  "abstract": "Learn Git Branching runs in the browser. Guided levels and a sandbox show the commit graph as you type Git commands, with challenges that build from basic commits to rebasing.",
+  "dateCreated": "2026-12-12",
+  "creativeWorkStatus": "Active",
+  "audience": "Researcher, Research Software Engineer / Developer, Open Source Contributor",
+  "roles": [
+    "Contributor"
+  ],
+  "pathways": [
+    "getting-started"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Basic Git concepts",
+  "topics": [
+    "Version Control & Collaborative Development"
+  ],
+  "audiences": [
+    "Researcher",
+    "Research Software Engineer / Developer",
+    "Open Source Contributor"
+  ]
+}
