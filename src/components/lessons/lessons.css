@@ -552,6 +552,51 @@
   border-color: rgba(0, 85, 129, 0.3);
 }
 
+.lesson-card__provenance--candidate {
+  background: rgba(138, 106, 0, 0.12);
+  color: var(--uc-gold);
+  border-color: rgba(138, 106, 0, 0.4);
+}
+
+.start-here {
+  padding-bottom: 1.5rem;
+}
+
+.start-here__intro {
+  max-width: 46rem;
+  color: var(--text-secondary);
+}
+
+.start-here__list {
+  max-width: 46rem;
+  margin: 1rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.start-here__step {
+  margin-bottom: 1rem;
+  padding-left: 0.25rem;
+}
+
+.start-here__step::marker {
+  font-weight: 700;
+  color: var(--uc-blue);
+}
+
+.start-here__title {
+  font-weight: 700;
+}
+
+.start-here__purpose,
+.start-here__ready {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+.start-here__ready {
+  color: var(--text-secondary);
+}
+
 .lesson-card__meta-type-icon {
   width: 0.85rem;
   height: 0.85rem;

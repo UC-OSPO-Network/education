@@ -5,6 +5,7 @@ import { getActiveLessons, type Lesson } from "../../../lib/lessons";
 import { TOPIC_TERMS, termId, termSetId, type TopicTerm } from "../../../data/topics";
 import githubHealthRaw from "../../../data/github-health.json";
 import type { HealthSnapshot } from "../../../lib/githubHealth";
+import { absoluteUrl } from "../../../lib/urls";
 import "../../../components/lessons/lessons.css";
 
 interface Props {
@@ -24,6 +25,24 @@ export async function getStaticPaths() {
 }
 
 const { term, lessons } = Astro.props as Props;
+const bySlug = Object.fromEntries(lessons.map((l) => [l.slug, l]));
+const startSteps = (term.startHere ?? [])
+  .map((step) => ({ ...step, lesson: bySlug[step.slug] }))
+  .filter((step) => step.lesson);
+const startHereJsonLd = startSteps.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `Start here: ${term.name}`,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: startSteps.map((step, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: step.lesson.name,
+        url: absoluteUrl(Astro.site, `lessons/${step.slug}`),
+      })),
+    }
+  : null;
 const healthData = githubHealthRaw as unknown as HealthSnapshot;
 
 const lessonIndex = Object.fromEntries(
@@ -79,6 +98,23 @@ const termJsonLd = {
       </div>
     </div>
   </section>
+
+  {startSteps.length > 0 && (
+    <section class="content-container start-here" id="start-here" aria-labelledby="start-here-heading">
+      <h2 id="start-here-heading" class="section-heading">Start here</h2>
+      <p class="start-here__intro">A suggested order for someone new. Each step lists what you gain and what to have ready.</p>
+      <ol class="start-here__list">
+        {startSteps.map((step) => (
+          <li class="start-here__step">
+            <a class="start-here__title" href={`${base}lessons/${step.slug}`}>{step.lesson.name}</a>
+            <p class="start-here__purpose">{step.purpose}</p>
+            <p class="start-here__ready"><strong>Before you start:</strong> {step.ready}</p>
+          </li>
+        ))}
+      </ol>
+      {startHereJsonLd && <script type="application/ld+json" set:html={JSON.stringify(startHereJsonLd)} />}
+    </section>
+  )}
 
   <div class="content-container" style="padding-bottom: 2rem;">
     {lessons.length === 0 ? (

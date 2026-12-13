@@ -16,7 +16,7 @@ interface LessonFilterProps {
 }
 
 // learningResourceType is free text in schema.org, so we define our own values.
-// Surfaced via the help text on the Learning Type facet.
+// Surfaced via the help text on the Format facet.
 const TYPE_DEFINITIONS: Record<string, string> = {
   guide: "Self-study reading or reference, worked through at your own pace.",
   workshop: "Hands-on and designed to be taught, with active exercises.",
@@ -46,21 +46,21 @@ type PagefindModule = {
 
 // Facet axes, in display order. Each maps to a URL param and a set of lesson values.
 type FacetKey =
-  | "role"
+  | "topic"
   | "educationalLevel"
-  | "domain"
   | "learningResourceType"
-  | "audience"
-  | "topic";
+  | "role"
+  | "audience";
 
 const FACETS: { key: FacetKey; label: string; param: string }[] = [
-  { key: "role", label: "OSS Role", param: "role" },
-  { key: "educationalLevel", label: "Skill Level", param: "level" },
-  { key: "domain", label: "Domain", param: "domain" },
-  { key: "learningResourceType", label: "Learning Type", param: "type" },
-  { key: "audience", label: "Designed for", param: "audience" },
   { key: "topic", label: "Topic", param: "topic" },
+  { key: "educationalLevel", label: "Skill Level", param: "level" },
+  { key: "learningResourceType", label: "Format", param: "type" },
+  { key: "role", label: "OSS Role", param: "role" },
+  { key: "audience", label: "Designed for", param: "audience" },
 ];
+// Domain was removed from browsing: its split (32 / 14 / 3 / 1 lessons) did not
+// separate lessons usefully. The field stays in the data and the JSON export.
 
 const FACET_KEYS = FACETS.map((f) => f.key);
 const FILTER_QUERY_PARAMS = ["q", ...FACETS.map((f) => f.param)];
@@ -73,8 +73,6 @@ function lessonValues(lesson: Lesson, key: FacetKey): string[] {
       return lesson.roles;
     case "educationalLevel":
       return lesson.educationalLevel ? [lesson.educationalLevel] : [];
-    case "domain":
-      return lesson.domain ? [lesson.domain] : [];
     case "learningResourceType":
       return lesson.learningResourceType ? [lesson.learningResourceType] : [];
     case "audience":
@@ -95,12 +93,11 @@ function matchesFacet(lesson: Lesson, key: FacetKey, selected: string[]): boolea
 type Filters = Record<FacetKey, string[]> & { search: string };
 
 const emptyFilters: Filters = {
-  role: [],
-  educationalLevel: [],
-  domain: [],
-  learningResourceType: [],
-  audience: [],
   topic: [],
+  educationalLevel: [],
+  learningResourceType: [],
+  role: [],
+  audience: [],
   search: "",
 };
 
@@ -205,12 +202,11 @@ export default function LessonFilter({ lessons, healthBySlug = {}, pagefindPath,
 
   const filterOptions = useMemo(() => {
     const sets: Record<FacetKey, Set<string>> = {
-      role: new Set(),
-      educationalLevel: new Set(),
-      domain: new Set(),
-      learningResourceType: new Set(),
-      audience: new Set(),
       topic: new Set(),
+      educationalLevel: new Set(),
+      learningResourceType: new Set(),
+      role: new Set(),
+      audience: new Set(),
     };
     lessons.forEach((lesson) => {
       FACET_KEYS.forEach((key) => {

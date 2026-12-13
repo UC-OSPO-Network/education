@@ -72,6 +72,7 @@ export default function LessonCard({
   );
   const duration = isSelfStudy ? null : formatDuration(lesson.timeRequired);
   const createdByUs = isCreatedByUs(lesson);
+  const notYetReviewed = lesson.keepStatus === "keepCandidate";
   // Only lessons with recorded events show this, so it flags the exception
   // rather than repeating a constant on every card.
   const taughtAt = lesson.taughtAt ?? [];
@@ -140,6 +141,14 @@ export default function LessonCard({
           {topMeta}
           {/* Curation is the site-wide norm (stated on the lessons index), so we
               only flag the exception here: lessons the OSPO Network authored. */}
+          {notYetReviewed && (
+            <span
+              className="lesson-card__provenance lesson-card__provenance--candidate"
+              title="Not yet reviewed by the Education Working Group"
+            >
+              Not yet reviewed
+            </span>
+          )}
           {createdByUs && (
             <span
               className="lesson-card__provenance lesson-card__provenance--created"
