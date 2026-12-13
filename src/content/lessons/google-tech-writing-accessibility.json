@@ -1,0 +1,51 @@
+{
+  "name": "Tech Writing for Accessibility",
+  "slug": "google-tech-writing-accessibility",
+  "keepStatus": "keepCandidate",
+  "description": "A self-study sequence on writing and documents that people with disabilities can use, with exercises.",
+  "url": "https://developers.google.com/tech-writing/accessibility/self-study",
+  "repoUrl": "",
+  "domain": "General Open Source",
+  "topic": "Etc., Software Development Best Practices",
+  "subTopic": "Inclusivity",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "path",
+  "author": "Google Technical Writing Team",
+  "provider": "Google Developers",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "accessibility",
+    "alt text",
+    "contrast",
+    "technical writing"
+  ],
+  "prerequisiteNotes": "",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Write useful alt text for images.\n- Check text and background contrast.\n- Find accessibility problems in a document.",
+  "ospoRelevance": "",
+  "abstract": "Google's self-study course on accessibility in technical writing. Learners write alt text, check contrast, and find accessibility problems in documents. Exercises come with possible answers.",
+  "dateCreated": "2026-12-13",
+  "creativeWorkStatus": "Active",
+  "audience": "Researcher, Librarian / Information Professional, Community Manager",
+  "roles": [
+    "Contributor",
+    "Community Manager"
+  ],
+  "pathways": [
+    "contributing"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Basic writing skills",
+  "topics": [
+    "Accessibility & Inclusive Design",
+    "Documentation & Technical Writing"
+  ],
+  "audiences": [
+    "Researcher",
+    "Librarian / Information Professional",
+    "Community Manager"
+  ]
+}

@@ -12,7 +12,7 @@
   "learningResourceType": "game",
   "author": "blinry and bleeptrack",
   "provider": "Oh My Git!",
-  "license": "",
+  "license": "https://blueoakcouncil.org/license/1.0.0",
   "timeRequired": "",
   "inLanguage": [
     "en"
@@ -26,7 +26,7 @@
   "prerequisiteNotes": "",
   "learningObjectives": "After this resource, the learner should be able to:\n- Explain commits and branches using the game's picture of a repository.\n- Run basic Git commands and predict their effect.",
   "ospoRelevance": "",
-  "abstract": "Oh My Git! is a card-based game for learning Git. It shows the repository as you work, so learners see what each command does to commits and branches.",
+  "abstract": "Oh My Git! is a card-based game for learning Git. It shows the repository as you work, so learners see what each command does to commits and branches. The maintainers say the project is in low-maintenance mode, so test the downloaded app before relying on it.",
   "dateCreated": "2026-12-12",
   "creativeWorkStatus": "Active",
   "audience": "Researcher, Research Software Engineer / Developer, Open Source Contributor",

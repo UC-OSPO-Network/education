@@ -98,7 +98,6 @@ export default function LessonCard({
     })
     .filter(Boolean);
 
-  const isMultiPathway = (lesson.pathways ?? []).length > 1;
   const lessonHref = `${import.meta.env.BASE_URL}lessons/${lesson.slug}`;
   const TitleTag = `h${headingLevel}`;
 
@@ -207,10 +206,6 @@ export default function LessonCard({
               <p className="lesson-card__taught-more">+{taughtMore} more on the lesson page</p>
             )}
           </div>
-        )}
-
-        {isMultiPathway && (
-          <p className="lesson-card__multi-pathway">Featured in multiple pathways</p>
         )}
 
         <HealthSignalRow health={health} />

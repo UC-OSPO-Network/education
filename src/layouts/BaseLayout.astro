@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = "Open source learning pathways and curated lessons from the UC OSPO Network.",
+  description = "Curated open source lessons and practice resources from the UC OSPO Network, organized by topic.",
 } = Astro.props as Props;
 
 const basePath = import.meta.env.BASE_URL === "/" ? "" : import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -76,8 +76,20 @@ const sidebarItems = siteChrome.nav.map((item) => ({
     <link rel="icon" type="image/x-icon" href={`${import.meta.env.BASE_URL}favicon.ico`} />
     <link rel="stylesheet" href={`${import.meta.env.BASE_URL}pagefind/pagefind-component-ui.css`} />
     <link rel="stylesheet" href={`${import.meta.env.BASE_URL}styles.css`} />
+    <link rel="alternate" type="application/rss+xml" title="UC OSPO Education: new lessons" href={`${Astro.site?.origin ?? ""}${import.meta.env.BASE_URL}rss.xml`} />
     <title>{title} | UC OSPO Education</title>
     <slot name="head" />
+    {import.meta.env.PROD && (
+      <Fragment>
+        <!-- Cloudflare Web Analytics: cookie-free page-visit counts, no personal data -->
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "40caad045dd54bb19e4e70b69f9f83ce"}'
+        ></script>
+      </Fragment>
+    )}
   </head>
   <body>
     <div class="site-shell">

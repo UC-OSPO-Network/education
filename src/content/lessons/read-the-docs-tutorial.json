@@ -1,0 +1,50 @@
+{
+  "name": "Read the Docs Tutorial",
+  "slug": "read-the-docs-tutorial",
+  "keepStatus": "keepCandidate",
+  "description": "Publish an example documentation site and preview changes from pull requests.",
+  "url": "https://docs.readthedocs.com/platform/stable/tutorial/",
+  "repoUrl": "https://github.com/readthedocs/readthedocs.org",
+  "domain": "General Open Source",
+  "topic": "Etc., Software Development Best Practices",
+  "subTopic": "Software Documentation",
+  "educationalLevel": "Intermediate",
+  "learningResourceType": "lab",
+  "author": "Read the Docs Team",
+  "provider": "Read the Docs",
+  "license": "https://opensource.org/license/mit",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "documentation",
+    "sphinx",
+    "read the docs",
+    "continuous documentation"
+  ],
+  "prerequisiteNotes": "A GitHub account and a Read the Docs account are required.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Publish a documentation site from a GitHub repository.\n- Configure a documentation build.\n- Preview documentation changes in a pull request.",
+  "ospoRelevance": "",
+  "abstract": "This tutorial walks through publishing a Sphinx documentation site on Read the Docs, configuring builds, and previewing pull request changes. It needs a GitHub account and a Read the Docs account.",
+  "dateCreated": "2026-12-13",
+  "creativeWorkStatus": "Active",
+  "audience": "Research Software Engineer / Developer, Researcher, Librarian / Information Professional",
+  "roles": [
+    "Maintainer"
+  ],
+  "pathways": [
+    "contributing"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Git and GitHub basics",
+  "topics": [
+    "Documentation & Technical Writing",
+    "Quality, Testing, Review & Automation"
+  ],
+  "audiences": [
+    "Research Software Engineer / Developer",
+    "Researcher",
+    "Librarian / Information Professional"
+  ]
+}

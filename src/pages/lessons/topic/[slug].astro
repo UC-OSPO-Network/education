@@ -52,17 +52,18 @@ const lessonIndex = Object.fromEntries(
 const base = import.meta.env.BASE_URL;
 const canonicalUrl = termId(Astro.site, term.termCode);
 
-// DefinedTerm with a SKOS closeMatch to the external authority. Mixing
-// schema.org and SKOS needs a context object; this is the formal crosswalk.
+// DefinedTerm that points to the source that informed it with rdfs:seeAlso.
+// Several topics share one source, so this is a reference, not a SKOS
+// closeMatch (which claims the two concepts are interchangeable).
 const termJsonLd = {
-  "@context": { schema: "https://schema.org/", skos: "http://www.w3.org/2004/02/skos/core#" },
+  "@context": { schema: "https://schema.org/", rdfs: "http://www.w3.org/2000/01/rdf-schema#" },
   "@id": termId(Astro.site, term.termCode),
   "@type": "schema:DefinedTerm",
   "schema:name": term.name,
   "schema:termCode": term.termCode,
   "schema:description": term.description,
   "schema:inDefinedTermSet": termSetId(Astro.site),
-  "skos:closeMatch": { "@id": term.crosswalk.uri },
+  "rdfs:seeAlso": { "@id": term.crosswalk.uri },
 };
 ---
 
@@ -89,7 +90,7 @@ const termJsonLd = {
       <h1 class="page-intro__title">{term.name}</h1>
       <p class="page-intro__summary">{term.description}</p>
       <p class="page-intro__note">
-        Related standard:{" "}
+        Informed by:{" "}
         <a href={term.crosswalk.uri} rel="external nofollow noopener" target="_blank">{term.crosswalk.label}</a>
       </p>
       <div class="page-intro__actions">

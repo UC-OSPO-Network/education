@@ -2,7 +2,7 @@
 // so JSON-LD can type it correctly. Dependency-free (safe for client imports).
 
 const ORG_PATTERN =
-  /\b(team|project|network|institute|incubator|lab|guides?|github|carpentries|turing way|foundation|consortium|community)\b/i;
+  /\b(team|project|network|institute|incubator|lab|guides?|github|carpentries|turing way|foundation|consortium|community|working group)\b/i;
 
 export interface JsonLdAgent {
   '@type': 'Person' | 'Organization';

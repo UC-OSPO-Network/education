@@ -1,0 +1,50 @@
+{
+  "name": "Technical Writing One",
+  "slug": "google-technical-writing-one",
+  "keepStatus": "keepCandidate",
+  "description": "Self-study technical writing exercises on clear sentences, organization, and audience.",
+  "url": "https://developers.google.com/tech-writing/one",
+  "repoUrl": "",
+  "domain": "General Open Source",
+  "topic": "Etc., Software Development Best Practices",
+  "subTopic": "Software Documentation",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "path",
+  "author": "Google Technical Writing Team",
+  "provider": "Google Developers",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "technical writing",
+    "documentation",
+    "readme",
+    "editing"
+  ],
+  "prerequisiteNotes": "",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Revise sentences so they are clear and short.\n- Organize a technical explanation.\n- Define the audience for a document.",
+  "ospoRelevance": "",
+  "abstract": "Google's pre-class sequence for Technical Writing One, used here as self-study. Learners revise sentences, organize explanations, and define their audience, with answers to the exercises. It applies to README files, contribution instructions, and research software documentation.",
+  "dateCreated": "2026-12-13",
+  "creativeWorkStatus": "Active",
+  "audience": "Researcher, Research Software Engineer / Developer, Open Source Contributor",
+  "roles": [
+    "Contributor",
+    "Maintainer"
+  ],
+  "pathways": [
+    "contributing"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Basic writing skills",
+  "topics": [
+    "Documentation & Technical Writing"
+  ],
+  "audiences": [
+    "Researcher",
+    "Research Software Engineer / Developer",
+    "Open Source Contributor"
+  ]
+}

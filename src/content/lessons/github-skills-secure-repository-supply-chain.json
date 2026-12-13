@@ -1,0 +1,50 @@
+{
+  "name": "GitHub Skills: Secure Your Repository's Supply Chain",
+  "slug": "github-skills-secure-repository-supply-chain",
+  "keepStatus": "keepCandidate",
+  "description": "A GitHub Skills course on dependencies, Dependabot, and dependency-update pull requests.",
+  "url": "https://github.com/skills/secure-repository-supply-chain",
+  "repoUrl": "https://github.com/skills/secure-repository-supply-chain",
+  "domain": "General Open Source",
+  "topic": "Security",
+  "subTopic": "Security",
+  "educationalLevel": "Intermediate",
+  "learningResourceType": "lab",
+  "author": "GitHub",
+  "provider": "GitHub",
+  "license": "https://opensource.org/license/mit",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "supply chain",
+    "dependabot",
+    "dependencies",
+    "github"
+  ],
+  "prerequisiteNotes": "A GitHub account is required.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Review a repository's dependencies.\n- Enable Dependabot.\n- Review and merge a dependency-update pull request.",
+  "ospoRelevance": "",
+  "abstract": "In this course learners inspect a repository's dependencies, turn on Dependabot, and work with dependency-update pull requests. Use the public exercise repository to avoid private-repository Actions usage.",
+  "dateCreated": "2026-12-13",
+  "creativeWorkStatus": "Active",
+  "audience": "Research Software Engineer / Developer, Researcher, Open Source Maintainer",
+  "roles": [
+    "Maintainer"
+  ],
+  "pathways": [
+    "maintaining"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Git and GitHub basics",
+  "topics": [
+    "Security & Supply Chain",
+    "Quality, Testing, Review & Automation"
+  ],
+  "audiences": [
+    "Research Software Engineer / Developer",
+    "Researcher",
+    "Open Source Maintainer"
+  ]
+}

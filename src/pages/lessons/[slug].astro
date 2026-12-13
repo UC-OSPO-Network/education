@@ -7,7 +7,6 @@ import { formatTaughtDate } from "../../lib/taught";
 import { lookupProvider } from "../../lib/providers";
 import { normalizeCitation } from "../../lib/citation";
 import { CREATOR_ORG } from "../../lib/provenance";
-import { getCollection } from "astro:content";
 import githubHealthRaw from "../../data/github-health.json";
 import type { HealthSnapshot } from "../../lib/githubHealth";
 
@@ -17,22 +16,13 @@ type Props = {
   lesson: Lesson;
   relatedLessons: Lesson[];
   prereqLessons: { slug: string; name: string }[];
-  pathwayName: string;
-  pathwayId: string;
 };
 
 export async function getStaticPaths() {
-  const [lessons, activeLessons, pathways] = await Promise.all([
-    getLessons(),
-    getActiveLessons(),
-    getCollection("pathways"),
-  ]);
-  const pathwayMap = Object.fromEntries(pathways.map((p) => [p.id, p.data.name]));
+  const [lessons, activeLessons] = await Promise.all([getLessons(), getActiveLessons()]);
   const slugToName = Object.fromEntries(lessons.map((l) => [l.slug, l.name]));
 
   return activeLessons.map((lesson) => {
-    const pathwayId = lesson.pathways[0] ?? "";
-    const pathwayName = pathwayMap[pathwayId] ?? "";
     const relatedLessons = getRelatedLessons(lesson, lessons);
     const prereqLessons = lesson.prerequisites
       .filter((p) => p.type === "lesson" && slugToName[p.value])
@@ -40,14 +30,13 @@ export async function getStaticPaths() {
 
     return {
       params: { slug: lesson.slug },
-      props: { lesson, relatedLessons, prereqLessons, pathwayName, pathwayId } satisfies Props,
+      props: { lesson, relatedLessons, prereqLessons } satisfies Props,
     };
   });
 }
 
-const { lesson, relatedLessons, prereqLessons, pathwayName, pathwayId } = Astro.props as Props;
+const { lesson, relatedLessons, prereqLessons } = Astro.props as Props;
 
-const pathwayHref = pathwayId ? `${import.meta.env.BASE_URL}pathways/${pathwayId}` : "";
 const summary = lesson.description?.trim() || lesson.abstract?.trim() || "";
 const externalHref = lesson.url?.trim() ?? "";
 
@@ -61,7 +50,8 @@ const normalizedCitation = normalizeCitation({
   lessonAuthor: lesson.author,
   lessonUrl: lesson.url,
   repoUrl: lesson.repoUrl,
-  lessonYear: (lesson.datePublished || lesson.dateCreated || lesson.dateModified || "").slice(0, 4),
+  // datePublished only: dateCreated and dateModified are catalog dates, not the source's.
+  lessonYear: (lesson.datePublished || "").slice(0, 4),
   cffCitation: repoHealth?.citation ?? null,
   provider: provider,
   // Same publisher as the JSON-LD: us for lessons we created, else the source provider.
@@ -118,16 +108,18 @@ const hasPrereqs =
 ---
 
 <BaseLayout title={lesson.name} description={summary}>
+  <Fragment slot="head">
+    <link rel="canonical" href={Astro.url.href} />
+  </Fragment>
   {/* Pagefind filter metadata — visually hidden, indexed for faceted search */}
   <div class="sr-only" aria-hidden="true">
     {lesson.educationalLevel && <span data-pagefind-filter="level">{lesson.educationalLevel}</span>}
     {lesson.domain && <span data-pagefind-filter="domain">{lesson.domain}</span>}
     {lesson.roles.map((role) => <span data-pagefind-filter="role">{role}</span>)}
-    {lesson.pathways.map((p) => <span data-pagefind-filter="pathway">{p}</span>)}
     {lesson.provider && <span data-pagefind-filter="provider">{lesson.provider}</span>}
     {lesson.learningResourceType && <span data-pagefind-filter="type">{lesson.learningResourceType}</span>}
     {audienceLinks.map((audience) => <span data-pagefind-filter="audience">{audience}</span>)}
-    {lesson.keywords.map((topic) => <span data-pagefind-filter="topic">{topic}</span>)}
+    {lesson.topics.map((topic) => <span data-pagefind-filter="topic">{topic}</span>)}
     <span data-pagefind-meta="type">lesson</span>
   </div>
   <Fragment slot="head">
@@ -154,11 +146,6 @@ const hasPrereqs =
         ) : (
           <span class="lesson-badge lesson-badge--curated" title="An external resource curated by the UC OSPO Network">
             Curated · external resource
-          </span>
-        )}
-        {pathwayName && (
-          <span class="lesson-badge lesson-badge--pathway">
-            {pathwayName}
           </span>
         )}
         {lesson.keepStatus === "keepCandidate" && (
@@ -189,9 +176,6 @@ const hasPrereqs =
         >
           View Lesson ↗
         </a>
-        {pathwayHref && (
-          <a class="button-secondary" href={pathwayHref}>Browse Pathway</a>
-        )}
       </div>
     </div>
   </section>
@@ -262,7 +246,7 @@ const hasPrereqs =
           </section>
         )}
 
-        <Citation lessonSlug={lesson.slug} citation={normalizedCitation} />
+        <Citation lessonSlug={lesson.slug} lessonName={lesson.name} citation={normalizedCitation} />
       </div>
 
       <aside class="lesson-sidebar" aria-label="Lesson details" data-pagefind-ignore>
@@ -349,10 +333,10 @@ const hasPrereqs =
 
           {lesson.keywords.length > 0 && (
             <div class="lesson-detail-row">
-              <span class="lesson-detail-label">Topics</span>
+              <span class="lesson-detail-label">Keywords</span>
               <div class="lesson-tags">
                 {lesson.keywords.map((tag) => (
-                  <a class="lesson-tag" href={filterHref("topic", tag)}>{tag}</a>
+                  <span class="lesson-tag">{tag}</span>
                 ))}
               </div>
             </div>

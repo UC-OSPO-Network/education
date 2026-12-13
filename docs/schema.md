@@ -115,7 +115,9 @@ Format and scope of the resource. Active vocabulary (seven values). The first th
 * `challenge` — problems the learner solves alone, such as exercises or capture-the-flag puzzles. Example: picoCTF.
 * `path` — an ordered sequence of exercises or resources followed at the learner's own pace. Example: Exercism.
 
-Practice resources enter as `keepStatus: keepCandidate`. Before promotion to `keep`, check audience fit, cost, account requirements, setup friction, and license. They take no `timeRequired` and cannot list the `Educator` audience.
+Practice resources enter as `keepStatus: keepCandidate`. Before promotion to `keep`, check audience fit, cost, account requirements, setup friction, and license. Choose the type by the learner's main activity. Use `path` only for a deliberately selected sequence. When a platform holds several formats (GitHub Skills, KodeKloud, TryHackMe, Killercoda), catalog one named course or unit, not the whole platform.
+
+They take no `timeRequired` and cannot list the `Educator` audience.
 
 Legacy values (`tutorial`, `handout`, `presentation`, `video lecture`, etc.) remain in the schema for back-compat with drop-status records. Do not assign them to new or promoted lessons.
 
