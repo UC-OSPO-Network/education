@@ -14,9 +14,9 @@ const base = import.meta.env.BASE_URL;
 const canonicalUrl = termSetId(Astro.site);
 
 // The published DefinedTermSet: each term carries its external crosswalk as a
-// SKOS closeMatch so the set is a small, formally grounded RDF layer.
+// rdfs:seeAlso to the source that informed it.
 const termSetJsonLd = {
-  "@context": { schema: "https://schema.org/", skos: "http://www.w3.org/2004/02/skos/core#" },
+  "@context": { schema: "https://schema.org/", rdfs: "http://www.w3.org/2000/01/rdf-schema#" },
   "@id": termSetId(Astro.site),
   "@type": "schema:DefinedTermSet",
   "schema:name": "UC OSPO Education: Lesson Topics",
@@ -27,7 +27,7 @@ const termSetJsonLd = {
     "@type": "schema:DefinedTerm",
     "schema:name": term.name,
     "schema:termCode": term.termCode,
-    "skos:closeMatch": { "@id": term.crosswalk.uri },
+    "rdfs:seeAlso": { "@id": term.crosswalk.uri },
   })),
 };
 

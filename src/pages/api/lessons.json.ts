@@ -3,12 +3,13 @@ import { getLessons } from '../../lib/lessons';
 import type { HealthSnapshot } from '../../lib/githubHealth';
 import githubHealthRaw from '../../data/github-health.json';
 import { absoluteUrl } from '../../lib/urls';
+import { isCreatedByUs } from '../../lib/provenance';
 import { topicByName, termId } from '../../data/topics';
 import { execSync } from 'node:child_process';
 import pkg from '../../../package.json';
 
 // Bump when a field is renamed, removed, or changes type.
-const SCHEMA_VERSION = '1.0.0';
+const SCHEMA_VERSION = '1.1.0';
 
 function gitSha(): string | null {
   const fromCi = process.env.GITHUB_SHA;
@@ -58,6 +59,18 @@ export const GET: APIRoute = async (context) => {
         license: l.license || null,
         timeRequired: l.timeRequired || null,
         keepStatus: l.keepStatus,
+        // 'created' = we wrote it; 'curated' = an external resource we selected
+        provenance: isCreatedByUs(l) ? 'created' : 'curated',
+        provider: l.provider || null,
+        audiences: l.audiences,
+        roles: l.roles,
+        learningObjectives: (l.learningObjectives ?? '')
+          .split('\n')
+          .map((line) => line.trim())
+          .filter((line) => line.startsWith('- ') || line.startsWith('* '))
+          .map((line) => line.slice(2).trim()),
+        prerequisites: l.prerequisites.map((p) => ({ type: p.type, value: p.value, label: p.label ?? null })),
+        competencyRequired: l.competencyRequired || null,
         githubHealth: health
           ? {
               lastUpdated: health.pushedAt ?? null,

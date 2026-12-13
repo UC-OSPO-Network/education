@@ -8,10 +8,13 @@ const base = import.meta.env.BASE_URL;
 const activeLessons = await getActiveLessons();
 const lessonCount = activeLessons.length;
 const topicCount = TOPIC_TERMS.length;
-const gettingStartedCount = activeLessons.filter((l) => l.pathways.includes('getting-started')).length;
+const gettingStartedCount = activeLessons.filter((l) => l.topics.includes('Getting Started with Open Source')).length;
 ---
 
 <BaseLayout title="UC OSPO Education">
+  <Fragment slot="head">
+    <link rel="canonical" href={Astro.url.href} />
+  </Fragment>
   <div class="home-page">
     <section class="home-hero">
       <div class="content-container">

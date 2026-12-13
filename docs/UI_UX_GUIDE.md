@@ -36,7 +36,7 @@ Current token values:
 Current UI stack:
 
 ```css
-"Helvetica Neue", Helvetica, Arial, sans-serif
+"Atkinson Hyperlegible", sans-serif
 ```
 
 Typography rules:

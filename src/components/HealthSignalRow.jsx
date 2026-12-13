@@ -85,7 +85,7 @@ export default function HealthSignalRow({ health }) {
 
       {relativePushedAt && (
         <span className={`lesson-card__health-item${stale ? " lesson-card__health-item--stale" : ""}`}>
-          Updated {relativePushedAt}
+          Source repo updated {relativePushedAt}
         </span>
       )}
 
