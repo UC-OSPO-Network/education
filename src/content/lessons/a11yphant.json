@@ -1,0 +1,49 @@
+{
+  "name": "a11yphant",
+  "slug": "a11yphant",
+  "keepStatus": "keepCandidate",
+  "description": "Browser coding challenges that teach accessible web markup.",
+  "url": "https://a11yphant.com/",
+  "repoUrl": "https://github.com/a11yphant/a11yphant",
+  "domain": "General Open Source",
+  "topic": "Etc., Software Development Best Practices",
+  "subTopic": "Inclusivity",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "lab",
+  "author": "a11yphant Team",
+  "provider": "a11yphant",
+  "license": "",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "accessibility",
+    "html",
+    "web",
+    "a11y"
+  ],
+  "prerequisiteNotes": "Basic HTML helps. An account is optional and saves progress.",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Fix common accessibility problems in HTML.\n- Explain why heading order and structure matter.",
+  "ospoRelevance": "",
+  "abstract": "a11yphant is a free web platform where learners fix HTML in the browser and get feedback on headings, document structure, and accessible markup. It helps librarians who maintain project websites or digital collections. The application is AGPL-3.0. The license for the lesson content is unverified.",
+  "dateCreated": "2026-12-13",
+  "creativeWorkStatus": "Active",
+  "audience": "Librarian / Information Professional, Research Software Engineer / Developer, Community Manager",
+  "roles": [
+    "Contributor"
+  ],
+  "pathways": [
+    "contributing"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Basic HTML",
+  "topics": [
+    "Accessibility & Inclusive Design"
+  ],
+  "audiences": [
+    "Librarian / Information Professional",
+    "Research Software Engineer / Developer",
+    "Community Manager"
+  ]
+}

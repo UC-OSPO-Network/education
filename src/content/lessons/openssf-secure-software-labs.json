@@ -1,0 +1,48 @@
+{
+  "name": "OpenSSF Developing Secure Software Labs",
+  "slug": "openssf-secure-software-labs",
+  "keepStatus": "keepCandidate",
+  "description": "Guided browser exercises that repair insecure code, with hints and feedback.",
+  "url": "https://best.openssf.org/labs/",
+  "repoUrl": "https://github.com/ossf/wg-best-practices-os-developers",
+  "domain": "General Open Source",
+  "topic": "Security",
+  "subTopic": "Security",
+  "educationalLevel": "Intermediate",
+  "learningResourceType": "lab",
+  "author": "OpenSSF Best Practices Working Group",
+  "provider": "OpenSSF",
+  "license": "",
+  "timeRequired": "",
+  "inLanguage": [
+    "en"
+  ],
+  "keywords": [
+    "security",
+    "secure coding",
+    "openssf",
+    "vulnerabilities"
+  ],
+  "prerequisiteNotes": "",
+  "learningObjectives": "After this resource, the learner should be able to:\n- Fix common vulnerabilities in code.\n- Explain how a secure coding practice prevents an attack.",
+  "ospoRelevance": "",
+  "abstract": "Hands-on labs from the OpenSSF Best Practices Working Group. Learners fix insecure code with hints and feedback, without enrolling in the full course. Some labs on its roadmap are unfinished. The license is unverified: the repository is Apache-2.0, and the instructional text needs a check.",
+  "dateCreated": "2026-12-13",
+  "creativeWorkStatus": "Active",
+  "audience": "Research Software Engineer / Developer, Open Source Maintainer",
+  "roles": [
+    "Maintainer"
+  ],
+  "pathways": [
+    "maintaining"
+  ],
+  "prerequisites": [],
+  "competencyRequired": "Programming experience",
+  "topics": [
+    "Security & Supply Chain"
+  ],
+  "audiences": [
+    "Research Software Engineer / Developer",
+    "Open Source Maintainer"
+  ]
+}
